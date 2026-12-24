@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #1b1230 0%, #05040c 65%, #020205 100%);
+  color: #fff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.ui-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(22px, 4vh, 38px) 20px;
+  pointer-events: none;
+}
+
+/* Hero Midnight Banner */
+.hero-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pre-title {
+  font-size: clamp(0.88rem, 3.2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #fde047;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.65);
+}
+
+.year-stage {
+  position: relative;
+  min-height: clamp(115px, 20vw, 165px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.old-year {
+  position: absolute;
+  font-size: clamp(4rem, 13vw, 7.2rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.new-year-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+}
+
+.hny-line {
+  font-size: clamp(1.05rem, 4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: clamp(4px, 1.5vw, 9px);
+  color: #f8fafc;
+  text-shadow: 0 0 25px rgba(244, 63, 94, 0.8);
+  margin-bottom: -4px;
+}
+
+.big-2027 {
+  font-size: clamp(4.8rem, 17vw, 9.2rem);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 0.98;
+  background: linear-gradient(135deg, #ffffff 10%, #fde047 45%, #f43f5e 80%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 42px rgba(250, 204, 21, 0.45));
+}
+
+/* 3D Holographic Keepsake Letter */
+.finale-card {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  padding: clamp(22px, 4vh, 30px) 26px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(14, 13, 28, 0.72));
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 55px rgba(244, 63, 94, 0.22);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(35px) scale(0.92);
+  pointer-events: auto;
+  cursor: default;
+  overflow: hidden;
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0;
+}
+
+.heart-svg {
+  width: 56px;
+  height: 48px;
+  transform: translateZ(30px);
+  filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.65));
+}
+
+.letter-body {
+  font-size: clamp(0.95rem, 3.5vw, 1.06rem);
+  line-height: 1.65;
+  color: #f1f5f9;
+  font-weight: 500;
+  transform: translateZ(28px);
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+  transform: translateZ(42px);
+}
+
+.firework-btn {
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #f43f5e, #f59e0b);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.firework-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 40px rgba(250, 204, 21, 0.65);
+}
+
+.replay-btn {
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.replay-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.sky-hint {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  text-align: center;
+  opacity: 0;
+}
+
+/* Physics2D Firework Particles */
+.fw-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 25;
+  will-change: transform, opacity;
+}
+
+/* Liquid Curtain */
+#liquidCurtain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  pointer-events: none;
+}

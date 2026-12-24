@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 // A Gift For You</title>
+  <link rel="stylesheet" href="gift.css" />
+</head>
+<body>
+
+  <!-- 3D Three.js Scene -->
+  <div id="canvas-container"></div>
+
+  <!-- Continuous Background Audio -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- UI Layer -->
+  <main class="ui-layer">
+    <!-- Minimal Floating Instruction -->
+    <header class="top-prompt" id="topPrompt">
+      <p class="prompt-main" id="promptMain">Drag to look around • Tap the gold bow to untie</p>
+    </header>
+
+    <!-- 3D Holographic Reveal Card (Blooms after the box opens) -->
+    <section class="holo-reveal" id="holoReveal">
+      <div class="card-glare" id="cardGlare"></div>
+
+      <!-- Self-Drawing Gold Flourish SVG -->
+      <svg class="flourish-svg" viewBox="0 0 220 50" fill="none">
+        <path id="flourishPath"
+          d="M 15,35 C 45,5 75,45 110,25 C 145,5 175,45 205,15"
+          stroke="url(#goldStroke)" stroke-width="2.5" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f43f5e" />
+            <stop offset="50%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <h2 class="reveal-title" id="revealTitle">Everything 2026 Held</h2>
+      <p class="reveal-body" id="revealBody">
+        Six sides of this year—every laugh, late-night talk, and quiet wish—just unlocked. Ready to hold them in your hands?
+      </p>
+
+      <button class="cube-btn" id="toCubeBtn">
+        <span class="pulse-ring"></span>
+        <span>EXPLORE 2026 →</span>
+      </button>
+    </section>
+
+    <!-- Subtle Tap Fallback Trigger (Also works by clicking the 3D box directly!) -->
+    <footer class="bottom-hint" id="bottomHint">
+      <button class="ghost-trigger" id="fallbackBtn">TAP BOX OR HERE TO UNTIE ✦</button>
+    </footer>
+  </main>
+
+  <!-- Liquid SVG Transition Curtain -->
+  <svg id="liquidCurtain" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="curtainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f43f5e" />
+        <stop offset="50%" stop-color="#8b5cf6" />
+        <stop offset="100%" stop-color="#06b6d4" />
+      </linearGradient>
+    </defs>
+    <path id="curtainPath" fill="url(#curtainGrad)" d="M 0,0 Q 50,0 100,0 L 100,100 L 0,100 Z" />
+  </svg>
+
+  <!-- Import Map for Three.js + OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- GSAP Core + Physics2D + DrawSVG + SplitText -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/Physics2DPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/SplitText.min.js"></script>
+
+  <script type="module" src="gift.js"></script>
+</body>
+</html>
